@@ -1,0 +1,362 @@
+:root {
+  /* Color tokens — inspired by fabric bolts and tailor's chalk */
+  --ink: #1F2A38;
+  --ivory: #FBF7F0;
+  --teal: #0E5358;
+  --teal-deep: #0A3D40;
+  --marigold: #E69A2E;
+  --rose: #C1546B;
+  --thread-grey: #8C9199;
+  --line: #E4DED2;
+  --card: #FFFFFF;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---- Sidebar: styled like a tailor's measuring tape ---- */
+.sidebar {
+  width: 220px;
+  background: var(--teal-deep);
+  color: var(--ivory);
+  display: flex;
+  flex-direction: column;
+  padding: 28px 0;
+  position: relative;
+}
+
+.sidebar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 6px;
+  height: 100%;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--marigold) 0px,
+    var(--marigold) 2px,
+    transparent 2px,
+    transparent 12px
+  );
+  opacity: 0.6;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  padding: 0 24px 24px;
+  letter-spacing: 0.3px;
+}
+
+.brand span {
+  color: var(--marigold);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: rgba(251, 247, 240, 0.75);
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+
+.nav-item:hover {
+  color: var(--ivory);
+  background: rgba(255,255,255,0.04);
+}
+
+.nav-item.active {
+  color: var(--ivory);
+  border-left-color: var(--marigold);
+  background: rgba(255,255,255,0.06);
+}
+
+.nav-tick {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--marigold);
+}
+
+/* ---- Main content ---- */
+.main {
+  flex: 1;
+  padding: 36px 44px;
+  max-width: 1180px;
+}
+
+.page-header {
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  color: var(--teal-deep);
+}
+
+.page-header p {
+  margin: 6px 0 0;
+  color: var(--thread-grey);
+  font-size: 14px;
+}
+
+/* ---- Cards / grid ---- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.grid {
+  display: grid;
+  gap: 18px;
+}
+
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+  border-top: 3px solid var(--teal);
+}
+
+.stat-card.alt { border-top-color: var(--marigold); }
+.stat-card.warn { border-top-color: var(--rose); }
+
+.stat-label {
+  font-size: 12.5px;
+  color: var(--thread-grey);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--teal-deep);
+  margin-top: 6px;
+}
+
+/* ---- Forms ---- */
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--teal);
+  outline-offset: 1px;
+  background: white;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 7px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: white;
+}
+.btn-primary:hover { background: var(--teal-deep); }
+
+.btn-accent {
+  background: var(--marigold);
+  color: var(--teal-deep);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--teal-deep);
+  border: 1px solid var(--line);
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--rose);
+  border: 1px solid var(--rose);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---- Tables ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--thread-grey);
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--line);
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+td.mono, .mono { font-family: var(--font-mono); }
+
+/* ---- Status pill (measuring-tick motif) ---- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+
+.pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.pill.complete {
+  background: rgba(14, 83, 88, 0.1);
+  color: var(--teal-deep);
+}
+.pill.complete::before { background: var(--teal); }
+
+.pill.incomplete {
+  background: rgba(193, 84, 107, 0.1);
+  color: var(--rose);
+}
+.pill.incomplete::before { background: var(--rose); }
+
+/* ---- Misc ---- */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  gap: 12px;
+}
+
+.search-input {
+  max-width: 280px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--thread-grey);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--teal-deep);
+  margin-bottom: 14px;
+}
+
+.error-banner {
+  background: rgba(193, 84, 107, 0.1);
+  color: var(--rose);
+  border: 1px solid rgba(193, 84, 107, 0.3);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  margin-bottom: 16px;
+}
+
+.item-card {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 14px;
+  position: relative;
+  background: #FEFCF8;
+}
+
+.item-card-remove {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
